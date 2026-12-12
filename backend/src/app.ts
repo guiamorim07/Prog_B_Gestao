@@ -11,7 +11,6 @@ import authRoutes from "./modules/auth/auth.routes.js";
 import contasRouter from "./modules/Contas/contas.routes.js";
 import variacoesRouter from "./modules/Variacao/variacao.router.js";
 import assinantesRouter from "./modules/Assinantes/assinantes.router.js"
-import cors from "cors";
 
 const app = express();
 
