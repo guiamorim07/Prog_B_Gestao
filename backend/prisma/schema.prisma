@@ -60,7 +60,6 @@ model Assinantes {
   nome         String
   email        String?
   telefone     String?
-  status       StatusAssinante
   dataInicio   DateTime        @db.Date
   dataFim      DateTime?       @db.Date
   criadoEm     DateTime        @default(now())
