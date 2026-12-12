@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express, { type Request, type Response, type NextFunction } from "express";
+import cors from "cors";
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./docs/swagger.js";
 import { AppError } from "./errors/AppError.js";
@@ -13,6 +14,7 @@ import assinantesRouter from "./modules/Assinantes/assinantes.router.js"
 
 const app = express();
 
+app.use(cors());
 app.use(express.json());
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
@@ -24,8 +26,9 @@ app.use("/produtos", produtosRoutes);
 app.use("/usuarios", usuariosRoutes);
 app.use("/login", authRoutes);
 app.use("/contas", contasRouter);
-app.use("/assinantes", assinantesRouter)
-app.use("/variacao", variacoesRouter)
+app.use("/assinantes", assinantesRouter);
+app.use("/variacao", variacoesRouter);
+
 // Rota inexistente (sempre antes do errorHandler)
 app.use((_req: Request, _res: Response, next: NextFunction) => {
   next(new AppError("A rota solicitada não existe.", 404, "ROUTE_NOT_FOUND"));
