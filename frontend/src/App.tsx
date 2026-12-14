@@ -1,36 +1,18 @@
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Login } from "./pages/Login";
-import { Register } from "./pages/Register";
-
-function DashboardProvisorio() {
-  const navigate = useNavigate();
-
-  function handleLogout() {
-    localStorage.removeItem("@ProgBGestao:token");
-    navigate("/login");
-  }
-
-  return (
-    <div style={{ padding: "2rem" }}>
-      <h2>Login realizado com sucesso!</h2>
-      <p>Área interna pronta para receber a tela de Produtos.</p>
-      <button onClick={handleLogout}>Sair</button>
-    </div>
-  );
-}
+import { Dashboard } from "./pages/Dashboard";
 
 export function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/cadastro" element={<Register />} />
-        <Route path="/dashboard" element={<DashboardProvisorio />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route path="/" element={<Login />} />
+        <Route path="/login" element={<Navigate to="/" replace />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
 }
 
 export default App;
-  

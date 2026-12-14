@@ -10,17 +10,17 @@ import usuariosRoutes from "./modules/usuarios/usuarios.routes.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import contasRouter from "./modules/Contas/contas.routes.js";
 import variacoesRouter from "./modules/Variacao/variacao.router.js";
-import assinantesRouter from "./modules/Assinantes/assinantes.router.js"
+import assinantesRouter from "./modules/Assinantes/assinantes.router.js";
 
 const app = express();
 
+app.use(cors());
 app.use(express.json());
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.get("/health", (_req: Request, res: Response) => {
   res.json({ status: "ok" });
 });
-
 
 app.use("/produtos", produtosRoutes);
 app.use("/usuarios", usuariosRoutes);
