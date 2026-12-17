@@ -14,12 +14,6 @@ datasource db {
 
 
 
-enum StatusAssinante {
-  ATIVA
-  CANCELADA
-}
-
-
 model Usuario {
   id           Int      @id @default(autoincrement())
   nome         String

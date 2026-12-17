@@ -2,6 +2,7 @@ import type { Request, Response, NextFunction } from "express";
 import { AppError } from "./AppError.js";
 
 export function errorHandler(err: Error, _req: Request, res: Response, _next: NextFunction) {
+  void _next;
   console.error("LOG INTERNO DO SERVIDOR:", err);
 
   if (err instanceof AppError) {

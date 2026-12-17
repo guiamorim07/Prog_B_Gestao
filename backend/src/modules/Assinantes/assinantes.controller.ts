@@ -23,7 +23,7 @@ export async function criarAssinante(req: Request, res: Response) {
 
     const assinante = await criarAssinanteRepo(dados);
     return res.status(201).json(assinante);
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: 'Erro ao criar assinante.' });
   }
 }
@@ -32,7 +32,7 @@ export async function listarTodosAssinantes(req: Request, res: Response) {
   try {
     const assinantes = await listarTodosAssinantesRepo();
     return res.status(200).json(assinantes);
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: 'Erro ao listar assinantes.' });
   }
 }
@@ -47,7 +47,7 @@ export async function deletarAssinante(req: Request, res: Response) {
 
     const assinante = await deletarAssinanteRepo(dados.id);
     return res.status(200).json(assinante);
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: 'Erro ao deletar assinante.' });
   }
 }
@@ -67,7 +67,7 @@ export async function listarAssinantes(req: Request, res: Response) {
 
     const assinantes = await listarAssinantesRepo(filtros);
     return res.status(200).json(assinantes);
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: 'Erro ao buscar assinantes.' });
   }
 }
