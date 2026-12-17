@@ -11,7 +11,17 @@ export function Login() {
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
-  const [modoEscuro, setModoEscuro] = useState(false);
+  const [modoEscuro, setModoEscuro] = useState(
+    () => localStorage.getItem("@ProgBGestao:tema") === "dark"
+  );
+
+  function alternarTema() {
+    setModoEscuro((prev) => {
+      const proximo = !prev;
+      localStorage.setItem("@ProgBGestao:tema", proximo ? "dark" : "light");
+      return proximo;
+    });
+  }
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -58,7 +68,7 @@ export function Login() {
           <button
             type="button"
             className="btn-theme"
-            onClick={() => setModoEscuro((prev) => !prev)}
+            onClick={alternarTema}
           >
             {modoEscuro ? "☀ Modo claro" : "☾ Modo escuro"}
           </button>

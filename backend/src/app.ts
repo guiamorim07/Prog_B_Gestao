@@ -9,7 +9,7 @@ import produtosRoutes from "./modules/Produtos/produtos.routes.js";
 import usuariosRoutes from "./modules/usuarios/usuarios.routes.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import contasRouter from "./modules/Contas/contas.routes.js";
-import variacoesRouter from "./modules/Variacao/variacao.router.js";
+import variacaoRouter from "./modules/Variacao/variacao.router.js";
 import assinantesRouter from "./modules/Assinantes/assinantes.router.js";
 
 const app = express();
@@ -26,8 +26,10 @@ app.use("/produtos", produtosRoutes);
 app.use("/usuarios", usuariosRoutes);
 app.use("/login", authRoutes);
 app.use("/contas", contasRouter);
-app.use("/assinantes", assinantesRouter);
-app.use("/variacao", variacoesRouter);
+app.use(assinantesRouter);
+app.use(variacaoRouter);
+
+
 
 // Rota inexistente (sempre antes do errorHandler)
 app.use((_req: Request, _res: Response, next: NextFunction) => {

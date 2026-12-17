@@ -5,7 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
  * Observação: no celular físico, "localhost" aponta para o próprio celular, não para o PC.
  * Se mudar de rede (ex.: na faculdade no dia da apresentação), você pode alterar pela tela do app.
  */
-export const DEFAULT_API_BASE_URL = "http://192.168.0.9:3000";
+export const DEFAULT_API_BASE_URL = "http://192.168.15.10:3000";
 
 const API_URL_STORAGE_KEY = "@ProgBGestao:apiBaseUrl";
 
@@ -38,17 +38,17 @@ export const ENDPOINTS = {
     porId: (id: number) => `/produtos/${id}`,
   },
   variacoes: {
-    // Montado em app.use("/variacao", variacoesRouter)
-    todas: "/variacao/variacoes/todas",
-    filtrar: "/variacao/variacoes",
-    criarPorProduto: (produtoId: number) => `/variacao/produtos/${produtoId}/variacoes`,
-    porId: (id: number) => `/variacao/variacoes/${id}`,
+    // Montado em app.use(variacaoRouter) diretamente na raiz
+    todas: "/variacoes/todas",
+    filtrar: "/variacoes",
+    criarPorProduto: (produtoId: number) => `/produtos/${produtoId}/variacoes`,
+    porId: (id: number) => `/variacoes/${id}`,
   },
   assinantes: {
-    // Montado em app.use("/assinantes", assinantesRouter) com prefixo interno /assinantes
-    todos: "/assinantes/assinantes/todos",
-    base: "/assinantes/assinantes",
-    porId: (id: number) => `/assinantes/assinantes/${id}`,
+    // Montado em app.use(assinantesRouter) diretamente na raiz
+    todos: "/assinantes/todos",
+    base: "/assinantes",
+    porId: (id: number) => `/assinantes/${id}`,
   },
   contas: {
     base: "/contas",

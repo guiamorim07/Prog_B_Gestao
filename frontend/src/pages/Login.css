@@ -114,6 +114,12 @@
   font-size: 0.84rem;
 }
 
+.login-page.dark .login-alert {
+  background-color: rgba(220, 38, 38, 0.14);
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.3);
+}
+
 .field-group {
   display: flex;
   flex-direction: column;

@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Produtos } from "./Produtos";
+import { Assinantes } from "./Assinantes";
+import { Contas } from "./Contas";
 import "./Dashboard.css";
 
 type Secao = "produtos" | "assinantes" | "contas";
@@ -7,7 +10,17 @@ type Secao = "produtos" | "assinantes" | "contas";
 export function Dashboard() {
   const navigate = useNavigate();
   const [secaoAtiva, setSecaoAtiva] = useState<Secao>("produtos");
-  const [modoEscuro, setModoEscuro] = useState(false);
+  const [modoEscuro, setModoEscuro] = useState(
+    () => localStorage.getItem("@ProgBGestao:tema") === "dark"
+  );
+
+  function alternarTema() {
+    setModoEscuro((prev) => {
+      const proximo = !prev;
+      localStorage.setItem("@ProgBGestao:tema", proximo ? "dark" : "light");
+      return proximo;
+    });
+  }
   const [menuAberto, setMenuAberto] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth > 768 : true
   );
@@ -33,11 +46,13 @@ export function Dashboard() {
           <button
             type="button"
             className="btn-theme"
-            onClick={() => setModoEscuro((prev) => !prev)}
+            onClick={alternarTema}
             aria-label={modoEscuro ? "Ativar modo claro" : "Ativar modo escuro"}
           >
             <span>{modoEscuro ? "☀" : "☾"}</span>
-            <span className="btn-label">{modoEscuro ? "Modo claro" : "Modo escuro"}</span>
+            <span className="btn-label">
+              {modoEscuro ? "Modo claro" : "Modo escuro"}
+            </span>
           </button>
 
           <button
@@ -89,108 +104,11 @@ export function Dashboard() {
 
       <div className="dash-body">
         <main className="dash-main">
-          {secaoAtiva === "produtos" && (
-            <section key="produtos" className="dash-view">
-              <div className="view-header">
-                <div>
-                  <h2>Produtos</h2>
-                  <p>Cadastro de itens, categorias e controle de variações</p>
-                </div>
-                <button type="button" className="btn-primary">
-                  + Novo Produto
-                </button>
-              </div>
+          {secaoAtiva === "produtos" && <Produtos />}
 
-              <div className="table-wrapper">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Código / SKU</th>
-                      <th>Nome</th>
-                      <th>Categoria</th>
-                      <th>Estoque</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td colSpan={5} className="empty-row">
-                        Nenhum produto cadastrado. Clique em "+ Novo Produto" ou conecte a rota GET /produtos.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
+          {secaoAtiva === "assinantes" && <Assinantes />}
 
-          {secaoAtiva === "assinantes" && (
-            <section key="assinantes" className="dash-view">
-              <div className="view-header">
-                <div>
-                  <h2>Assinantes</h2>
-                  <p>Gerenciamento de clientes com assinatura ativa</p>
-                </div>
-                <button type="button" className="btn-primary">
-                  + Novo Assinante
-                </button>
-              </div>
-
-              <div className="table-wrapper">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Nome</th>
-                      <th>Contato / E-mail</th>
-                      <th>Plano</th>
-                      <th>Situação</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td colSpan={4} className="empty-row">
-                        Nenhum assinante registrado. Conecte a rota GET /assinantes para listar.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
-
-          {secaoAtiva === "contas" && (
-            <section key="contas" className="dash-view">
-              <div className="view-header">
-                <div>
-                  <h2>Contas</h2>
-                  <p>Controle de vencimentos e pagamentos</p>
-                </div>
-                <button type="button" className="btn-primary">
-                  + Nova Conta
-                </button>
-              </div>
-
-              <div className="table-wrapper">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Descrição</th>
-                      <th>Vencimento</th>
-                      <th>Valor</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td colSpan={4} className="empty-row">
-                        Nenhuma conta lançada. Conecte a rota GET /contas para listar.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
+          {secaoAtiva === "contas" && <Contas />}
         </main>
 
         {menuAberto && (

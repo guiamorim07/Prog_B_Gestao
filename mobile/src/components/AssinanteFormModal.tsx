@@ -67,6 +67,10 @@ export function AssinanteFormModal({ visible, onClose, onSaved }: AssinanteFormM
         setErro("Data de término inválida. Use o formato DD/MM/AAAA ou deixe vazio.");
         return;
       }
+      if (fimIso < inicioIso) {
+        setErro("A data de término não pode ser anterior à data de início.");
+        return;
+      }
     }
 
     setSalvando(true);
