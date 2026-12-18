@@ -5,7 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
  * Observação: no celular físico, "localhost" aponta para o próprio celular, não para o PC.
  * Se mudar de rede (ex.: na faculdade no dia da apresentação), você pode alterar pela tela do app.
  */
-export const DEFAULT_API_BASE_URL = "http://192.168.15.10:3000";
+export const DEFAULT_API_BASE_URL = "http://192.168.15.6:3000";
 
 const API_URL_STORAGE_KEY = "@ProgBGestao:apiBaseUrl";
 
